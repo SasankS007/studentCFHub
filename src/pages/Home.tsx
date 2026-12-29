@@ -16,11 +16,12 @@ import {
 import { companies } from '../data/companies'
 
 const featureCopy: Record<string, string> = {
+  '/info':
+    'Dates, dress code, the shuttle, the Career Closet, and every event leading up to fair day.',
   '/companies': 'Browse every employer, their booths, and the roles they are hiring for.',
   '/map': 'Find your target companies on the fair floor before you arrive.',
   '/resume': 'Upload your resume and get matched to companies that fit your background.',
   '/lists': 'Build and track your priority employers and application status.',
-  '/info': 'Hours, dress code, programming, FAQs, and everything else you need to know.',
 }
 
 export default function Home() {

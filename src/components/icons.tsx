@@ -134,3 +134,74 @@ export const LockIcon = (p: IconProps) => (
     <path d="M8 10V7a4 4 0 0 1 8 0v3" />
   </svg>
 )
+
+export const ClockIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3.5 2" />
+  </svg>
+)
+
+export const ShirtIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M9 3 4.5 5.5 6 10l2-1v12h8V9l2 1 1.5-4.5L15 3" />
+    <path d="M9 3a3 3 0 0 0 6 0" />
+  </svg>
+)
+
+export const ClipboardIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="5" y="4" width="14" height="17" rx="2" />
+    <path d="M9 4V3h6v1" />
+    <path d="m9 13 2 2 4-4" />
+  </svg>
+)
+
+export const TagIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M20 12.5 12.5 20a2 2 0 0 1-2.8 0L4 14.3a2 2 0 0 1-.6-1.4V5a1 1 0 0 1 1-1h7.9a2 2 0 0 1 1.4.6l6.3 6.3a1.8 1.8 0 0 1 0 2.6Z" />
+    <path d="M8 8h.01" />
+  </svg>
+)
+
+export const UsersIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+    <path d="M16 5.2a3.5 3.5 0 0 1 0 5.6M18 14.6a6.5 6.5 0 0 1 3.5 5.4" />
+  </svg>
+)
+
+export const BusIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="4" y="3" width="16" height="14" rx="2" />
+    <path d="M4 10h16M8 3v7M16 3v7" />
+    <path d="M7 17v2.5M17 17v2.5M8 14h.01M16 14h.01" />
+  </svg>
+)
+
+export const CameraIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.5-2h7L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z" />
+    <circle cx="12" cy="13" r="3.5" />
+  </svg>
+)
+
+export const CloseIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+)
+
+export const ChevronDownIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+)
+
+export const ZoomIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.2-3.2M11 8.5v5M8.5 11h5" />
+  </svg>
+)

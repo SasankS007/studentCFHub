@@ -18,9 +18,9 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { to: '/', label: 'Home', icon: HomeIcon },
+  { to: '/info', label: 'Student Info', icon: InfoIcon },
   { to: '/companies', label: 'Companies', icon: BuildingIcon },
   { to: '/map', label: 'Booth Map', icon: MapIcon },
   { to: '/resume', label: 'Resume Match', icon: SparkIcon, preview: true },
   { to: '/lists', label: 'My Lists', icon: ListIcon, preview: true },
-  { to: '/info', label: 'Student Info', icon: InfoIcon },
 ]
