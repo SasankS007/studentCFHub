@@ -315,7 +315,11 @@ function GalleryImage({
       src={image.src}
       alt={image.alt}
       loading="lazy"
-      className={aspect ? 'h-full w-full object-cover' : 'w-full'}
+      className={
+        aspect
+          ? `h-full w-full ${image.fit === 'contain' ? 'object-contain' : 'object-cover'}`
+          : 'w-full'
+      }
     />
   )
 

@@ -22,6 +22,8 @@ export interface InfoImage {
   caption?: string
   /** Opens in a click-to-enlarge overlay. */
   zoom?: boolean
+  /** How the image fills a fixed-ratio frame. Defaults to cover. */
+  fit?: 'cover' | 'contain'
 }
 
 export interface InfoLink {
@@ -394,7 +396,7 @@ export const infoSections: InfoSection[] = [
       },
       {
         kind: 'gallery',
-        columns: 4,
+        columns: 2,
         images: [
           {
             src: '/info/dress-code.png',
@@ -572,6 +574,7 @@ export const infoSections: InfoSection[] = [
               src: '/info/parking-map.jpg',
               alt: 'Aerial map of parking lots around Legends Event Center',
               zoom: true,
+              fit: 'contain',
             },
             items: [
               'About 1,000–1,200 spaces at and near Legends Event Center.',
