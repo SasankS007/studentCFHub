@@ -6,7 +6,7 @@ import Badge from '../components/ui/Badge'
 import Button from '../components/ui/Button'
 import Input from '../components/ui/Input'
 import CompanyAvatar from '../components/CompanyAvatar'
-import { companies, type Company } from '../data/companies'
+import { boothLabel, companies, type Company } from '../data/companies'
 import { PlusIcon, TrashIcon, ListIcon } from '../components/icons'
 
 type Status = 'Interested' | 'Applied' | 'Spoke with' | 'Offer'
@@ -38,10 +38,7 @@ export default function MyLists() {
     {
       id: 'default',
       name: 'My Top Targets',
-      items: [
-        { id: companies[2].id, status: 'Interested' },
-        { id: companies[3].id, status: 'Applied' },
-      ],
+      items: [],
     },
   ])
   const [activeId, setActiveId] = useState('default')
@@ -220,7 +217,7 @@ export default function MyLists() {
                           <CompanyAvatar name={c.name} color={c.logoColor} size="sm" />
                           <div>
                             <p className="font-medium text-maroon-deep">{c.name}</p>
-                            <p className="text-xs text-gray-500">Booth {c.booth}</p>
+                            <p className="text-xs text-gray-500">Booth {boothLabel(c.booth)}</p>
                           </div>
                         </Link>
                         <div className="flex items-center gap-2">

@@ -12,7 +12,11 @@ import { UploadIcon, SparkIcon, ArrowRightIcon, CheckIcon } from '../components/
 const sampleMatches = companies.slice(0, 4).map((c, i) => ({
   company: c,
   score: 94 - i * 7,
-  reasons: [c.industry, `Hiring ${c.hiring[0]}`, `Fits ${c.majors[0]}`],
+  reasons: [
+    c.industries[0] ?? 'Confirmed employer',
+    c.positionTypes[0] ? `Hiring ${c.positionTypes[0]}` : 'See company details',
+    c.majors[0] ? `Fits ${c.majors[0]}` : 'Major list pending',
+  ],
 }))
 
 export default function ResumeMatch() {

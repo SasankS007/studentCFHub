@@ -18,8 +18,8 @@ import { companies } from '../data/companies'
 const featureCopy: Record<string, string> = {
   '/info':
     'Dates, dress code, the shuttle, the Career Closet, and every event leading up to fair day.',
-  '/companies': 'Browse every employer, their booths, and the roles they are hiring for.',
-  '/map': 'Find your target companies on the fair floor before you arrive.',
+  '/companies': 'Browse confirmed employers, recruiting details, and fair attendance.',
+  '/map': 'Booth assignments will appear here once they are published.',
   '/resume': 'Upload your resume and get matched to companies that fit your background.',
   '/lists': 'Build and track your priority employers and application status.',
 }
@@ -31,9 +31,9 @@ export default function Home() {
   const tiles = navItems.filter((n) => n.to !== '/')
 
   const stats = [
-    { label: 'Companies attending', value: `${companies.length * 25}+` },
-    { label: 'Open roles posted', value: `${companies.length * 18}+` },
-    { label: 'Engineering majors', value: '14' },
+    { label: 'Confirmed companies', value: String(companies.length) },
+    { label: 'Booth assignments', value: 'TBA' },
+    { label: 'Majors listed', value: String(new Set(companies.flatMap((c) => c.majors)).size) },
   ]
 
   return (
