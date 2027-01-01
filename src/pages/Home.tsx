@@ -23,34 +23,35 @@ export default function Home() {
   return (
     <div>
       <section className="border-b border-black/10 bg-white">
-        <div className="mx-auto grid max-w-content grid-cols-1 gap-10 px-4 py-12 md:px-6 md:py-16 lg:grid-cols-[1.4fr_0.8fr]">
-          <div>
-            <p className="text-sm text-[#5c5c5c]">Welcome back, {firstName}</p>
-            <h1 className="fair-serif mt-3 max-w-xl text-4xl leading-[1.15] text-[#1c1c1c] md:text-5xl">
-              SEC Career Fair
-            </h1>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#5c5c5c]">
-              February 3–4, 2027 · Legends Event Center, Bryan, TX
-            </p>
-            <div className="mt-6 text-center">
-              <p className="fair-serif text-4xl text-maroon md:text-5xl">190+ companies</p>
-              <p className="fair-serif mt-2 text-4xl text-maroon md:text-5xl">25+ majors</p>
-            </div>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-[#5c5c5c]">
-              The premier recruiting event for the College of Engineering at Texas A&amp;M.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link to="/companies" className="fair-btn fair-btn-primary">
-                Explore companies
-              </Link>
-              <Link to="/resume" className="fair-btn fair-btn-secondary">
-                Match my resume
-              </Link>
-            </div>
+        <div className="mx-auto max-w-content px-4 py-12 md:px-6 md:py-16">
+          <p className="text-sm text-[#5c5c5c]">Welcome back, {firstName}</p>
+          <h1 className="fair-serif mt-3 max-w-xl text-4xl leading-[1.15] text-[#1c1c1c] md:text-5xl">
+            SEC Career Fair
+          </h1>
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-[#5c5c5c]">
+            February 3–4, 2027 · Legends Event Center, Bryan, TX
+          </p>
+
+          <div className="mt-8 text-center">
+            <p className="fair-serif text-4xl text-maroon md:text-5xl">190+ companies</p>
+            <p className="fair-serif mt-2 text-4xl text-maroon md:text-5xl">25+ majors</p>
           </div>
-          <dl className="divide-y divide-black/10 border-y border-black/10">
+
+          <p className="mx-auto mt-6 max-w-lg text-center text-base leading-relaxed text-[#5c5c5c]">
+            The premier recruiting event for the College of Engineering at Texas A&amp;M.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link to="/companies" className="fair-btn fair-btn-primary">
+              Explore companies
+            </Link>
+            <Link to="/resume" className="fair-btn fair-btn-secondary">
+              Match my resume
+            </Link>
+          </div>
+
+          <dl className="mx-auto mt-10 max-w-md divide-y divide-black/10 border-y border-black/10">
             {facts.map((fact) => (
-              <div key={fact.label} className="py-3">
+              <div key={fact.label} className="py-3 text-center">
                 <dt className="fair-label">{fact.label}</dt>
                 <dd className="mt-1 text-sm text-[#1c1c1c]">{fact.value}</dd>
               </div>
