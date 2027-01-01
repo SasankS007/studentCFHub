@@ -1,13 +1,11 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { navItems } from '../components/nav'
-import { companies } from '../data/companies'
 
 const featureCopy: Record<string, string> = {
   '/info':
     'Dates, dress code, the shuttle, the Career Closet, and every event leading up to fair day.',
-  '/companies': 'Browse confirmed employers, recruiting details, and fair attendance.',
-  '/map': 'Booth assignments will appear here once they are published.',
+  '/companies': 'Browse employers, recruiting details, and fair attendance.',
   '/resume': 'Upload your resume and get matched to companies that fit your background.',
   '/lists': 'Build and track your priority employers and application status.',
 }
@@ -16,14 +14,10 @@ export default function Home() {
   const { student } = useAuth()
   const firstName = student?.name.split(' ')[0] ?? 'Aggie'
   const destinations = navItems.filter((item) => item.to !== '/')
-  const majorCount = new Set(companies.flatMap((company) => company.majors)).size
 
   const facts = [
     { label: 'Fair days', value: 'Wed–Thu, Feb 3–4, 9 AM – 5 PM' },
     { label: 'Location', value: 'Legends Event Center, Bryan' },
-    { label: 'Confirmed companies', value: String(companies.length) },
-    { label: 'Booth assignments', value: 'TBA' },
-    { label: 'Majors listed', value: String(majorCount) },
   ]
 
   return (
@@ -38,7 +32,11 @@ export default function Home() {
             <p className="mt-4 max-w-lg text-base leading-relaxed text-[#5c5c5c]">
               February 3–4, 2027 · Legends Event Center, Bryan, TX
             </p>
-            <p className="mt-3 max-w-lg text-base leading-relaxed text-[#5c5c5c]">
+            <div className="mt-6 text-center">
+              <p className="fair-serif text-4xl text-maroon md:text-5xl">190+ companies</p>
+              <p className="fair-serif mt-2 text-4xl text-maroon md:text-5xl">25+ majors</p>
+            </div>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-[#5c5c5c]">
               The premier recruiting event for the College of Engineering at Texas A&amp;M.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -74,16 +72,6 @@ export default function Home() {
               <p className="text-sm leading-relaxed text-[#5c5c5c]">{featureCopy[item.to]}</p>
             </Link>
           ))}
-        </div>
-
-        <div className="mt-12">
-          <h2 className="fair-serif text-3xl text-maroon">Plan your route</h2>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#5c5c5c]">
-            Booth assignments will appear on the map once they are published.
-          </p>
-          <Link to="/map" className="fair-btn fair-btn-secondary mt-5">
-            View booth map
-          </Link>
         </div>
       </section>
     </div>

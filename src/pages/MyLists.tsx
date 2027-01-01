@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/ui/PageHeader'
-import { boothLabel, companies, type Company } from '../data/companies'
+import { companies, type Company } from '../data/companies'
 
 type Status = 'Interested' | 'Applied' | 'Spoke with' | 'Offer'
 
@@ -179,7 +179,6 @@ export default function MyLists() {
                       >
                         <Link to={`/companies/${c.id}`} className="hover:underline">
                           <p className="font-medium text-maroon">{c.name}</p>
-                          <p className="text-xs text-[#5c5c5c]">Booth {boothLabel(c.booth)}</p>
                         </Link>
                         <div className="flex items-center gap-2">
                           <select

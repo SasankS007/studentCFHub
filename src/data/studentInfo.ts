@@ -594,13 +594,12 @@ export const infoSections: InfoSection[] = [
     blocks: [
       {
         kind: 'text',
-        text: 'Look up confirmed employers, majors recruited, class years, and position types without leaving the hub. Booth numbers and job posting links will be added when they are available.',
+        text: 'Look up employers, majors recruited, class years, and position types without leaving the hub. Job posting links will be added when they are available.',
       },
       {
         kind: 'links',
         links: [
           { label: 'Browse companies', to: '/companies' },
-          { label: 'Open the booth map', to: '/map' },
           { label: 'Build a target list', to: '/lists' },
         ],
       },
@@ -711,7 +710,7 @@ export const infoSections: InfoSection[] = [
           },
           {
             q: 'Where do I find which companies are attending?',
-            a: 'Open the Companies tab in this hub for the confirmed company list and recruiting details. Booth numbers and job posting links will be added when they are available.',
+            a: 'Open the Companies tab in this hub for the company list and recruiting details. Job posting links will be added when they are available.',
           },
         ],
       },

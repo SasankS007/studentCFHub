@@ -8,7 +8,6 @@ import {
   allMajors,
   allPositionTypes,
   allWorkAuthorizations,
-  boothLabel,
   companies,
   industries,
   industryLabel,
@@ -123,11 +122,8 @@ export default function Companies() {
     <div>
       <PageHeader
         title="Companies"
-        description={`${companies.length} confirmed employers.`}
-        facts={[
-          { label: 'Confirmed companies', value: String(companies.length) },
-          { label: 'Booth assignments', value: 'TBA' },
-        ]}
+        description={`${companies.length} employers.`}
+        facts={[{ label: 'Companies', value: String(companies.length) }]}
       />
 
       <div className="mx-auto max-w-content px-4 py-10 md:px-6">
@@ -219,16 +215,15 @@ export default function Companies() {
               <Link
                 key={company.id}
                 to={`/companies/${company.id}`}
-                className="grid grid-cols-1 gap-2 py-5 hover:bg-[#fafafa] md:grid-cols-[1.4fr_1fr_0.7fr] md:items-baseline md:gap-6"
+                className="grid grid-cols-1 gap-2 py-5 hover:bg-[#fafafa] md:grid-cols-[1.4fr_1fr] md:items-baseline md:gap-6"
               >
                 <div>
                   <h2 className="fair-serif text-xl text-maroon">{company.name}</h2>
                   <p className="mt-1 text-sm text-[#5c5c5c]">{industryLabel(company)}</p>
                 </div>
-                <p className="text-sm text-[#5c5c5c]">
+                <p className="text-sm text-[#5c5c5c] md:text-right">
                   {company.positionTypes.join(', ')} · {company.daysAttending}
                 </p>
-                <p className="text-sm text-[#5c5c5c] md:text-right">Booth {boothLabel(company.booth)}</p>
               </Link>
             ))}
           </div>

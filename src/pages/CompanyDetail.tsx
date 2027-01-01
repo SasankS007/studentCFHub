@@ -135,9 +135,6 @@ export default function CompanyDetail() {
               value={company.workAuthorization || 'Not provided'}
             />
           </div>
-          <Link to="/map" className="mt-4 inline-block text-sm text-maroon hover:underline">
-            See booth map
-          </Link>
         </aside>
       </div>
     </div>
