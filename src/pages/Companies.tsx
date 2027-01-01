@@ -1,12 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/ui/PageHeader'
-import Card from '../components/ui/Card'
-import Badge from '../components/ui/Badge'
-import Input from '../components/ui/Input'
-import Button from '../components/ui/Button'
-import CompanyAvatar from '../components/CompanyAvatar'
-import { SearchIcon, PinIcon, ArrowRightIcon } from '../components/icons'
 import {
   allClassYears,
   allDaysAttending,
@@ -16,7 +10,6 @@ import {
   allWorkAuthorizations,
   boothLabel,
   companies,
-  companiesLastUpdated,
   industries,
   industryLabel,
 } from '../data/companies'
@@ -38,12 +31,12 @@ function FilterSelect({
 }) {
   return (
     <label className="block" htmlFor={id}>
-      <span className="mb-1.5 block text-sm font-medium text-gray-700">{label}</span>
+      <span className="fair-label mb-1.5 block">{label}</span>
       <select
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-black/10 bg-white px-3.5 py-2.5 text-sm shadow-sm focus:border-maroon/50 focus:outline-none focus:ring-2 focus:ring-maroon/20"
+        className="fair-select"
       >
         <option value="All">{allLabel}</option>
         {options.map((option) => (
@@ -129,24 +122,27 @@ export default function Companies() {
   return (
     <div>
       <PageHeader
-        eyebrow="Confirmed companies"
         title="Companies"
-        description={`Browse the ${companies.length} confirmed employers from the ${companiesLastUpdated} roster. Booth assignments and job posting links will be added later.`}
+        description={`${companies.length} confirmed employers.`}
+        facts={[
+          { label: 'Confirmed companies', value: String(companies.length) },
+          { label: 'Booth assignments', value: 'TBA' },
+        ]}
       />
 
-      <div className="mx-auto max-w-content px-4 py-8 md:px-6">
-        <Card className="mb-6 p-4 md:p-5">
+      <div className="mx-auto max-w-content px-4 py-10 md:px-6">
+        <div className="border-y border-black/10 py-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-            <div className="md:col-span-2 xl:col-span-4">
-              <Input
+            <label className="block md:col-span-2 xl:col-span-4" htmlFor="company-search">
+              <span className="fair-label mb-1.5 block">Search</span>
+              <input
                 id="company-search"
-                label="Search"
                 placeholder="Search by name, industry, or major"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                icon={<SearchIcon className="h-4 w-4" />}
+                className="fair-input"
               />
-            </div>
+            </label>
             <FilterSelect
               id="filter-major"
               label="Major"
@@ -205,54 +201,34 @@ export default function Companies() {
             />
           </div>
           {filtersActive && (
-            <div className="mt-4">
-              <Button variant="ghost" size="sm" onClick={clearFilters}>
-                Clear filters
-              </Button>
-            </div>
+            <button type="button" onClick={clearFilters} className="mt-4 text-sm font-medium text-maroon">
+              Clear filters
+            </button>
           )}
-        </Card>
+        </div>
 
-        <p className="mb-4 text-sm text-gray-500">
+        <p className="mt-6 text-sm text-[#5c5c5c]">
           Showing {filtered.length} of {companies.length} companies
         </p>
 
         {filtered.length === 0 ? (
-          <Card className="p-10 text-center text-gray-500">
-            No companies match your filters. Try clearing the search.
-          </Card>
+          <p className="mt-8 text-[#5c5c5c]">No companies match your filters.</p>
         ) : (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-2 divide-y divide-black/10 border-b border-black/10">
             {filtered.map((company) => (
-              <Link key={company.id} to={`/companies/${company.id}`} className="group">
-                <Card hover className="flex h-full flex-col p-5">
-                  <div className="flex items-start gap-3">
-                    <CompanyAvatar name={company.name} color={company.logoColor} />
-                    <div className="min-w-0">
-                      <h3 className="truncate font-semibold text-maroon-deep">{company.name}</h3>
-                      <p className="truncate text-sm text-gray-500">{industryLabel(company)}</p>
-                    </div>
-                  </div>
-                  <p className="mt-3 line-clamp-2 flex-1 text-sm text-gray-600">
-                    {company.description || 'No company description was provided.'}
-                  </p>
-                  <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                    {company.positionTypes.map((type) => (
-                      <Badge key={type} tone="maroon">
-                        {type}
-                      </Badge>
-                    ))}
-                    <Badge>{company.daysAttending}</Badge>
-                  </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-black/5 pt-3 text-sm">
-                    <span className="flex items-center gap-1.5 text-gray-500">
-                      <PinIcon className="h-4 w-4" /> Booth {boothLabel(company.booth)}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-medium text-maroon transition-transform group-hover:gap-2">
-                      Details <ArrowRightIcon className="h-4 w-4" />
-                    </span>
-                  </div>
-                </Card>
+              <Link
+                key={company.id}
+                to={`/companies/${company.id}`}
+                className="grid grid-cols-1 gap-2 py-5 hover:bg-[#fafafa] md:grid-cols-[1.4fr_1fr_0.7fr] md:items-baseline md:gap-6"
+              >
+                <div>
+                  <h2 className="fair-serif text-xl text-maroon">{company.name}</h2>
+                  <p className="mt-1 text-sm text-[#5c5c5c]">{industryLabel(company)}</p>
+                </div>
+                <p className="text-sm text-[#5c5c5c]">
+                  {company.positionTypes.join(', ')} · {company.daysAttending}
+                </p>
+                <p className="text-sm text-[#5c5c5c] md:text-right">Booth {boothLabel(company.booth)}</p>
               </Link>
             ))}
           </div>

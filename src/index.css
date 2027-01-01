@@ -18,6 +18,78 @@
   }
 }
 
+@layer components {
+  .fair-site {
+    font-family: "Source Sans 3", Inter, system-ui, sans-serif;
+    background: #fff;
+    color: #1c1c1c;
+  }
+
+  .fair-site h1,
+  .fair-site h2,
+  .fair-site h3,
+  .fair-serif {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 400;
+  }
+
+  .fair-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8a8a8a;
+  }
+
+  .fair-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 2px;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .fair-btn-primary {
+    background: #500000;
+    color: #fff;
+  }
+
+  .fair-btn-primary:hover {
+    background: #3a0000;
+  }
+
+  .fair-btn-secondary {
+    border: 1px solid #d4d4d4;
+    background: #fff;
+    color: #500000;
+  }
+
+  .fair-btn-secondary:hover {
+    border-color: #500000;
+  }
+
+  .fair-input,
+  .fair-select {
+    width: 100%;
+    border: 1px solid #d4d4d4;
+    border-radius: 2px;
+    background: #fff;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.9rem;
+    color: #1c1c1c;
+  }
+
+  .fair-input:focus,
+  .fair-select:focus {
+    border-color: #500000;
+    outline: none;
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

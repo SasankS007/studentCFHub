@@ -1,13 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/ui/PageHeader'
-import Card from '../components/ui/Card'
-import Badge from '../components/ui/Badge'
-import Button from '../components/ui/Button'
-import Input from '../components/ui/Input'
-import CompanyAvatar from '../components/CompanyAvatar'
 import { boothLabel, companies, type Company } from '../data/companies'
-import { PlusIcon, TrashIcon, ListIcon } from '../components/icons'
 
 type Status = 'Interested' | 'Applied' | 'Spoke with' | 'Offer'
 
@@ -23,12 +17,6 @@ interface List {
 }
 
 const statuses: Status[] = ['Interested', 'Applied', 'Spoke with', 'Offer']
-const statusTone: Record<Status, 'neutral' | 'maroon' | 'gold' | 'green'> = {
-  Interested: 'neutral',
-  Applied: 'maroon',
-  'Spoke with': 'gold',
-  Offer: 'green',
-}
 
 let uid = 0
 const newId = () => `list-${Date.now()}-${uid++}`
@@ -100,107 +88,86 @@ export default function MyLists() {
 
   return (
     <div>
-      <PageHeader
-        eyebrow="Reach Feature"
-        title="My Lists"
-        description="Build trackers for the companies you care about and keep tabs on where you stand with each one."
-        actions={<Badge tone="gold">Preview</Badge>}
-      />
+      <PageHeader title="My Lists" description="Track companies and application status." />
 
-      <div className="mx-auto grid max-w-content grid-cols-1 gap-6 px-4 py-8 md:px-6 lg:grid-cols-[280px_1fr]">
-        {/* Sidebar: lists */}
-        <div className="space-y-4">
-          <Card className="p-4">
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-500">
-              Your lists
-            </h2>
-            <div className="space-y-1">
-              {lists.map((l) => (
-                <button
-                  key={l.id}
-                  onClick={() => setActiveId(l.id)}
-                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition ${
-                    activeId === l.id
-                      ? 'bg-maroon text-cream'
-                      : 'text-gray-700 hover:bg-cream-100'
-                  }`}
-                >
-                  <span className="flex items-center gap-2 truncate">
-                    <ListIcon className="h-4 w-4 flex-shrink-0" /> {l.name}
-                  </span>
-                  <span
-                    className={`ml-2 rounded-full px-1.5 text-xs ${
-                      activeId === l.id ? 'bg-cream/20' : 'bg-black/5'
-                    }`}
-                  >
-                    {l.items.length}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </Card>
+      <div className="mx-auto grid max-w-content grid-cols-1 gap-10 px-4 py-10 md:px-6 lg:grid-cols-[240px_1fr]">
+        <div>
+          <p className="fair-label mb-3">Your lists</p>
+          <div className="border-y border-black/10">
+            {lists.map((l) => (
+              <button
+                key={l.id}
+                onClick={() => setActiveId(l.id)}
+                className={`flex w-full items-center justify-between border-b border-black/10 py-2.5 text-left text-sm last:border-b-0 ${
+                  activeId === l.id ? 'font-medium text-maroon' : 'text-[#4a4a4a]'
+                }`}
+              >
+                <span className="truncate">{l.name}</span>
+                <span className="ml-2 text-xs text-[#8a8a8a]">{l.items.length}</span>
+              </button>
+            ))}
+          </div>
 
-          <Card className="p-4">
-            <h2 className="mb-2 text-sm font-semibold text-maroon-deep">New list</h2>
+          <div className="mt-6">
+            <label className="fair-label mb-1.5 block" htmlFor="new-list">
+              New list
+            </label>
             <div className="flex gap-2">
-              <Input
+              <input
                 id="new-list"
-                placeholder="e.g. Aerospace"
+                placeholder="List name"
                 value={newListName}
                 onChange={(e) => setNewListName(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && createList()}
-                className="flex-1"
+                className="fair-input"
               />
-              <Button onClick={createList} className="flex-shrink-0 px-3">
-                <PlusIcon className="h-4 w-4" />
-              </Button>
+              <button type="button" onClick={createList} className="fair-btn fair-btn-primary">
+                Add
+              </button>
             </div>
-          </Card>
+          </div>
         </div>
 
-        {/* Active list */}
         <div>
           {active ? (
-            <Card className="p-6">
-              <div className="flex items-center justify-between">
-                <h2 className="font-serif text-2xl font-semibold text-maroon-deep">
-                  {active.name}
-                </h2>
+            <div>
+              <div className="flex items-center justify-between gap-4">
+                <h2 className="fair-serif text-3xl text-maroon">{active.name}</h2>
                 {lists.length > 1 && (
                   <button
                     onClick={() => deleteList(active.id)}
-                    className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-gray-500 transition hover:bg-red-50 hover:text-red-600"
+                    className="text-sm text-[#5c5c5c] hover:text-maroon"
                   >
-                    <TrashIcon className="h-4 w-4" /> Delete list
+                    Delete list
                   </button>
                 )}
               </div>
 
-              {/* Add company */}
-              <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+              <div className="mt-5 flex flex-col gap-2 sm:flex-row">
                 <select
                   value={adding}
                   onChange={(e) => setAdding(e.target.value)}
-                  className="flex-1 rounded-lg border border-black/10 bg-white px-3.5 py-2.5 text-sm shadow-sm focus:border-maroon/50 focus:outline-none focus:ring-2 focus:ring-maroon/20"
+                  className="fair-select"
                 >
-                  <option value="">Add a company to this list&hellip;</option>
+                  <option value="">Add a company</option>
                   {available.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name}
                     </option>
                   ))}
                 </select>
-                <Button onClick={() => addCompany(adding)} className="flex-shrink-0">
-                  <PlusIcon className="h-4 w-4" /> Add
-                </Button>
+                <button
+                  type="button"
+                  onClick={() => addCompany(adding)}
+                  className="fair-btn fair-btn-primary flex-shrink-0"
+                >
+                  Add
+                </button>
               </div>
 
-              {/* Items */}
-              <div className="mt-5 space-y-3">
+              <div className="mt-6 divide-y divide-black/10 border-y border-black/10">
                 {active.items.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-black/10 py-12 text-center text-sm text-gray-500">
-                    No companies yet. Add one above to start tracking.
-                  </div>
+                  <p className="py-10 text-sm text-[#5c5c5c]">No companies yet.</p>
                 ) : (
                   active.items.map((item) => {
                     const c = companyById(item.id)
@@ -208,23 +175,17 @@ export default function MyLists() {
                     return (
                       <div
                         key={item.id}
-                        className="flex flex-col gap-3 rounded-xl border border-black/5 p-4 sm:flex-row sm:items-center sm:justify-between"
+                        className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between"
                       >
-                        <Link
-                          to={`/companies/${c.id}`}
-                          className="flex items-center gap-3 hover:opacity-90"
-                        >
-                          <CompanyAvatar name={c.name} color={c.logoColor} size="sm" />
-                          <div>
-                            <p className="font-medium text-maroon-deep">{c.name}</p>
-                            <p className="text-xs text-gray-500">Booth {boothLabel(c.booth)}</p>
-                          </div>
+                        <Link to={`/companies/${c.id}`} className="hover:underline">
+                          <p className="font-medium text-maroon">{c.name}</p>
+                          <p className="text-xs text-[#5c5c5c]">Booth {boothLabel(c.booth)}</p>
                         </Link>
                         <div className="flex items-center gap-2">
                           <select
                             value={item.status}
                             onChange={(e) => setStatus(item.id, e.target.value as Status)}
-                            className="rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-sm focus:border-maroon/50 focus:outline-none focus:ring-2 focus:ring-maroon/20"
+                            className="fair-select w-auto"
                           >
                             {statuses.map((s) => (
                               <option key={s} value={s}>
@@ -232,13 +193,12 @@ export default function MyLists() {
                               </option>
                             ))}
                           </select>
-                          <Badge tone={statusTone[item.status]}>{item.status}</Badge>
                           <button
                             onClick={() => removeCompany(item.id)}
-                            className="rounded-lg p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-600"
+                            className="text-sm text-[#5c5c5c] hover:text-maroon"
                             aria-label={`Remove ${c.name}`}
                           >
-                            <TrashIcon className="h-4 w-4" />
+                            Remove
                           </button>
                         </div>
                       </div>
@@ -246,11 +206,9 @@ export default function MyLists() {
                   })
                 )}
               </div>
-            </Card>
+            </div>
           ) : (
-            <Card className="p-10 text-center text-gray-500">
-              Create a list to get started.
-            </Card>
+            <p className="text-sm text-[#5c5c5c]">Create a list to get started.</p>
           )}
         </div>
       </div>
