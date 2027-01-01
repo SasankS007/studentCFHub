@@ -23,11 +23,6 @@ export default function Home() {
     { label: 'Location', value: 'Legends Event Center, Bryan' },
     { label: 'Confirmed companies', value: String(companies.length) },
     { label: 'Booth assignments', value: 'TBA' },
-  ]
-
-  const stats = [
-    { label: 'Confirmed companies', value: String(companies.length) },
-    { label: 'Booth assignments', value: 'TBA' },
     { label: 'Majors listed', value: String(majorCount) },
   ]
 
@@ -66,17 +61,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-b border-black/10">
-        <div className="mx-auto grid max-w-content grid-cols-1 divide-y divide-black/10 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:px-6">
-          {stats.map((stat) => (
-            <div key={stat.label} className="px-2 py-8 text-center">
-              <p className="fair-serif text-3xl text-maroon">{stat.value}</p>
-              <p className="mt-1 text-sm text-[#5c5c5c]">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="mx-auto max-w-content px-4 py-12 md:px-6 md:py-14">
         <h2 className="fair-serif text-3xl text-maroon">Prepare for the fair</h2>
         <div className="mt-6 divide-y divide-black/10 border-y border-black/10">
@@ -91,10 +75,8 @@ export default function Home() {
             </Link>
           ))}
         </div>
-      </section>
 
-      <section className="mx-auto max-w-content px-4 pb-16 md:px-6">
-        <div className="border-t border-black/10 pt-8">
+        <div className="mt-12">
           <h2 className="fair-serif text-3xl text-maroon">Plan your route</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#5c5c5c]">
             Booth assignments will appear on the map once they are published.
