@@ -5,23 +5,35 @@ interface PageHeaderProps {
   title: string
   description?: ReactNode
   actions?: ReactNode
+  facts?: { label: string; value: string }[]
 }
 
-/** Maroon page banner used at the top of inner tabs. */
-export default function PageHeader({ eyebrow, title, description, actions }: PageHeaderProps) {
+/** Light page hero used on inner tabs. Eyebrow is accepted for compatibility and not shown. */
+export default function PageHeader({ title, description, actions, facts }: PageHeaderProps) {
   return (
-    <section className="bg-maroon text-cream">
-      <div className="mx-auto flex max-w-content flex-col gap-4 px-4 py-10 md:flex-row md:items-end md:justify-between md:px-6 md:py-12">
-        <div className="animate-fade-up">
-          {eyebrow && (
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-cream/60">
-              {eyebrow}
-            </p>
+    <section className="border-b border-black/10 bg-white">
+      <div className="mx-auto grid max-w-content grid-cols-1 gap-10 px-4 py-12 md:px-6 md:py-16 lg:grid-cols-[1.4fr_0.8fr] lg:items-start">
+        <div>
+          <h1 className="fair-serif max-w-3xl text-4xl font-normal leading-[1.15] text-[#1c1c1c] md:text-5xl">
+            {title}
+          </h1>
+          {description && (
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5c5c5c]">{description}</p>
           )}
-          <h1 className="font-serif text-3xl font-semibold md:text-4xl">{title}</h1>
-          {description && <p className="mt-2 max-w-2xl text-cream/80">{description}</p>}
+          {actions && <div className="mt-6 flex flex-wrap items-center gap-3">{actions}</div>}
         </div>
-        {actions && <div className="flex flex-shrink-0 items-center gap-3">{actions}</div>}
+        {facts && facts.length > 0 && (
+          <dl className="divide-y divide-black/10 border-y border-black/10">
+            {facts.map((fact) => (
+              <div key={fact.label} className="py-3">
+                <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-[#8a8a8a]">
+                  {fact.label}
+                </dt>
+                <dd className="mt-1 text-sm text-[#1c1c1c]">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
     </section>
   )

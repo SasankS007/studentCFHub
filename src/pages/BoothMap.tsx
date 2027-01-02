@@ -1,10 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/ui/PageHeader'
-import Card from '../components/ui/Card'
-import Badge from '../components/ui/Badge'
 import { booths, floorPlan, placeholderNotice, type Booth } from '../data/boothMap'
-import { PinIcon, ArrowRightIcon } from '../components/icons'
 
 export default function BoothMap() {
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -14,87 +11,71 @@ export default function BoothMap() {
   return (
     <div>
       <PageHeader
-        eyebrow="MVP Feature"
         title="Booth Map"
-        description="A base floor layout with placeholder booth slots. The real floor plan and booth assignments can be dropped in later without rewriting this page."
+        description="A base floor layout with placeholder booth slots. The real floor plan and booth assignments can be dropped in later."
+        facts={[
+          { label: 'Booths', value: String(booths.length) },
+          { label: 'Sample assignments', value: `${assignedCount} of ${booths.length}` },
+        ]}
       />
 
-      <div className="mx-auto max-w-content px-4 py-8 md:px-6">
-        <div
-          role="status"
-          className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"
-        >
-          <p className="font-semibold">Placeholder map</p>
-          <p className="mt-1 text-amber-900/80">{placeholderNotice}</p>
-        </div>
+      <div className="mx-auto max-w-content px-4 py-10 md:px-6">
+        <p role="status" className="border-y border-black/10 py-4 text-sm text-[#5c5c5c]">
+          {placeholderNotice}
+        </p>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <Card className="p-5 lg:col-span-2">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-lg font-semibold text-maroon-deep">Exhibit hall</h2>
-              <Badge tone="gold">
-                {floorPlan.isPlaceholder ? 'Placeholder floor plan' : 'Floor plan'}
-              </Badge>
-            </div>
-
-            <p className="mb-3 text-xs text-gray-500">
+        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_0.7fr]">
+          <div>
+            <h2 className="fair-serif text-2xl text-maroon">Exhibit hall</h2>
+            <p className="mt-2 text-sm text-[#5c5c5c]">
               {floorPlan.imageSrc
                 ? 'Booth slots are drawn on top of the floor plan image.'
                 : 'Placeholder floor plan drawing. Replace it later with the real floor plan image.'}
             </p>
-            <FloorCanvas
-              activeId={activeId}
-              onSelect={(id) => setActiveId((current) => (current === id ? null : id))}
-            />
-
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-gray-500">
+            <div className="mt-4">
+              <FloorCanvas
+                activeId={activeId}
+                onSelect={(id) => setActiveId((current) => (current === id ? null : id))}
+              />
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-[#5c5c5c]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-sm border border-maroon/40 bg-maroon/15" />
+                <span className="h-3 w-3 border border-maroon/40 bg-maroon/15" />
                 Assigned placeholder
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-sm border border-dashed border-gray-400 bg-white" />
+                <span className="h-3 w-3 border border-dashed border-gray-400 bg-white" />
                 Unassigned booth
               </span>
-              <span>
-                {assignedCount} of {booths.length} placeholder booths have a sample assignment.
-              </span>
             </div>
-          </Card>
+          </div>
 
-          <Card className="p-6">
+          <div>
             {activeBooth ? (
               <BoothDetail booth={activeBooth} />
             ) : (
-              <div className="flex flex-col items-center justify-center py-6 text-center">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-maroon/8 text-maroon">
-                  <PinIcon className="h-6 w-6" />
-                </span>
-                <h2 className="mt-4 text-lg font-semibold text-maroon-deep">Pick a booth</h2>
-                <p className="mt-1 max-w-xs text-sm text-gray-500">
+              <div>
+                <h2 className="fair-serif text-2xl text-maroon">Pick a booth</h2>
+                <p className="mt-2 text-sm text-[#5c5c5c]">
                   Select a placeholder booth on the map to see its sample assignment.
                 </p>
               </div>
             )}
 
-            <div className="mt-6 border-t border-black/5 pt-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
-                Placeholder booths
-              </p>
-              <ul className="mt-3 max-h-64 space-y-1 overflow-y-auto">
+            <div className="mt-6 border-t border-black/10 pt-4">
+              <p className="fair-label">Placeholder booths</p>
+              <ul className="mt-3 max-h-64 divide-y divide-black/10 overflow-y-auto border-y border-black/10">
                 {booths.map((booth) => (
                   <li key={booth.id}>
                     <button
                       type="button"
                       onClick={() => setActiveId(booth.id)}
-                      className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition ${
-                        activeId === booth.id
-                          ? 'bg-maroon/10 text-maroon-deep'
-                          : 'hover:bg-cream-100'
+                      className={`flex w-full items-center justify-between py-2 text-left text-sm ${
+                        activeId === booth.id ? 'font-medium text-maroon' : 'text-[#4a4a4a]'
                       }`}
                     >
-                      <span className="font-medium">{booth.label}</span>
-                      <span className="truncate pl-3 text-gray-500">
+                      <span>{booth.label}</span>
+                      <span className="truncate pl-3 text-[#8a8a8a]">
                         {booth.companyName ?? 'Unassigned'}
                       </span>
                     </button>
@@ -103,13 +84,10 @@ export default function BoothMap() {
               </ul>
             </div>
 
-            <Link
-              to="/companies"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-maroon hover:gap-2.5"
-            >
-              Browse all companies <ArrowRightIcon className="h-4 w-4" />
+            <Link to="/companies" className="mt-6 inline-block text-sm font-medium text-maroon hover:underline">
+              Browse all companies
             </Link>
-          </Card>
+          </div>
         </div>
       </div>
     </div>
@@ -119,27 +97,23 @@ export default function BoothMap() {
 function BoothDetail({ booth }: { booth: Booth }) {
   return (
     <>
-      <h2 className="text-lg font-semibold text-maroon-deep">Booth {booth.label}</h2>
-      <p className="mt-1 text-sm text-gray-500">Placeholder slot {booth.id}</p>
-      <div className="mt-4 rounded-xl border border-black/5 bg-cream-100 px-4 py-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Assignment</p>
+      <h2 className="fair-serif text-2xl text-maroon">Booth {booth.label}</h2>
+      <p className="mt-1 text-sm text-[#5c5c5c]">Placeholder slot {booth.id}</p>
+      <div className="mt-4 border-t border-black/10 pt-3">
+        <p className="fair-label">Assignment</p>
         {booth.companyName ? (
           booth.companyId ? (
             <Link
               to={`/companies/${booth.companyId}`}
-              className="mt-1 inline-flex items-center gap-2 font-medium text-maroon-deep hover:text-maroon"
+              className="mt-1 inline-block font-medium text-maroon hover:underline"
             >
-              <PinIcon className="h-4 w-4 text-maroon" />
               {booth.companyName}
             </Link>
           ) : (
-            <p className="mt-1 flex items-center gap-2 font-medium text-maroon-deep">
-              <PinIcon className="h-4 w-4 text-maroon" />
-              {booth.companyName}
-            </p>
+            <p className="mt-1 font-medium text-[#1c1c1c]">{booth.companyName}</p>
           )
         ) : (
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-[#5c5c5c]">
             This placeholder booth has no sample assignment yet.
           </p>
         )}
@@ -157,7 +131,7 @@ function FloorCanvas({
 }) {
   return (
     <div
-      className="relative overflow-hidden rounded-xl border border-black/10 bg-[#f3efe6]"
+      className="relative overflow-hidden border border-black/10 bg-[#f3efe6]"
       style={{ aspectRatio: String(floorPlan.aspectRatio) }}
     >
       {floorPlan.imageSrc ? (
@@ -188,7 +162,7 @@ function FloorCanvas({
               width: `${booth.width}%`,
               height: `${booth.height}%`,
             }}
-            className={`absolute flex items-center justify-center rounded-md border px-1 text-center shadow-sm transition ${
+            className={`absolute flex items-center justify-center border px-1 text-center transition ${
               assigned
                 ? 'border-maroon/30 bg-white/90 text-maroon-deep'
                 : 'border-dashed border-gray-400 bg-white/70 text-gray-600'
@@ -225,7 +199,6 @@ function PlaceholderFloor() {
         strokeWidth="0.6"
         strokeDasharray="1.6 1.2"
       />
-      {/* Center aisle */}
       <rect x="44" y="5" width="12" height="46" fill="#ece3d4" />
       <text
         x="50"
@@ -233,14 +206,12 @@ function PlaceholderFloor() {
         textAnchor="middle"
         fill="#8a7b68"
         fontSize="2.4"
-        fontFamily="Inter, system-ui, sans-serif"
+        fontFamily="Source Sans 3, Inter, system-ui, sans-serif"
         letterSpacing="0.3"
       >
         AISLE
       </text>
-      {/* Cross aisle */}
       <rect x="5" y="24.2" width="90" height="5.6" fill="#ece3d4" />
-      {/* Entrance */}
       <rect x="40" y="53.4" width="20" height="6" rx="0.8" fill="#500000" opacity="0.12" />
       <text
         x="50"
@@ -248,7 +219,7 @@ function PlaceholderFloor() {
         textAnchor="middle"
         fill="#500000"
         fontSize="2.3"
-        fontFamily="Inter, system-ui, sans-serif"
+        fontFamily="Source Sans 3, Inter, system-ui, sans-serif"
         fontWeight="600"
       >
         Entrance (placeholder)

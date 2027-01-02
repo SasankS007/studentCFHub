@@ -1,9 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import PageHeader from '../components/ui/PageHeader'
-import Card from '../components/ui/Card'
-import Badge from '../components/ui/Badge'
 import InfoBlocks from '../components/info/InfoBlocks'
-import { factIcons } from '../components/info/factIcons'
 import { fairFacts, infoGroups, infoSections } from '../data/studentInfo'
 import type { InfoImage } from '../data/studentInfo'
 import { ArrowRightIcon, CloseIcon } from '../components/icons'
@@ -12,7 +8,7 @@ export default function StudentInfo() {
   const [activeId, setActiveId] = useState(infoSections[0].id)
   const [zoomed, setZoomed] = useState<InfoImage | null>(null)
   const contentRef = useRef<HTMLDivElement>(null)
-  const firstRender = useRef(true)
+  const previousId = useRef(activeId)
 
   const activeIndex = Math.max(
     infoSections.findIndex((s) => s.id === activeId),
@@ -23,10 +19,8 @@ export default function StudentInfo() {
   const next = infoSections[activeIndex + 1]
 
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false
-      return
-    }
+    if (previousId.current === activeId) return
+    previousId.current = activeId
     contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [activeId])
 
@@ -41,43 +35,35 @@ export default function StudentInfo() {
 
   return (
     <div>
-      <PageHeader
-        eyebrow="Spring 2027 SEC Career Fair"
-        title="Student Info"
-        description="Everything you need for the fair: dates, dress code, the shuttle, the Career Closet, and who to ask when you are stuck."
-      />
-
-      {/* Quick facts */}
-      <section className="border-b border-black/5 bg-white">
-        <div className="mx-auto grid max-w-content grid-cols-1 divide-y divide-black/5 px-4 sm:grid-cols-2 sm:divide-x sm:divide-y-0 md:px-6 lg:grid-cols-4">
-          {fairFacts.map((fact) => {
-            const Icon = factIcons[fact.icon]
-            return (
-              <div key={fact.label} className="flex items-start gap-3 px-1 py-5 sm:px-4">
-                <Icon className="mt-0.5 h-5 w-5 flex-shrink-0 text-maroon/60" />
-                <div>
-                  <p className="text-[0.7rem] font-semibold uppercase tracking-wide text-gray-500">
-                    {fact.label}
-                  </p>
-                  <p className="mt-0.5 text-sm font-medium text-maroon-deep">{fact.value}</p>
-                </div>
+      <section className="border-b border-black/10 bg-white">
+        <div className="mx-auto grid max-w-content grid-cols-1 gap-10 px-4 py-12 md:px-6 md:py-16 lg:grid-cols-[1.4fr_0.8fr]">
+          <div>
+            <h1 className="fair-serif max-w-xl text-4xl leading-[1.15] text-[#1c1c1c] md:text-5xl">
+              Everything You Need for the Fair
+            </h1>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#5c5c5c]">
+              Bring your A&amp;M ID, dress professionally, and plan which companies you want to meet.
+            </p>
+          </div>
+          <dl className="divide-y divide-black/10 border-y border-black/10">
+            {fairFacts.map((fact) => (
+              <div key={fact.label} className="py-3">
+                <dt className="fair-label">{fact.label}</dt>
+                <dd className="mt-1 text-sm text-[#1c1c1c]">{fact.value}</dd>
               </div>
-            )
-          })}
+            ))}
+          </dl>
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-content grid-cols-1 gap-6 px-4 py-8 md:px-6 lg:grid-cols-[250px_1fr]">
-        {/* Section picker */}
-        <div className="lg:sticky lg:top-20 lg:self-start">
+      <div className="mx-auto grid max-w-content grid-cols-1 gap-10 px-4 py-10 md:px-6 lg:grid-cols-[220px_1fr]">
+        <div className="lg:sticky lg:top-24 lg:self-start">
           <label className="lg:hidden">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500">
-              Jump to section
-            </span>
+            <span className="fair-label mb-1.5 block">Jump to section</span>
             <select
               value={activeId}
               onChange={(e) => setActiveId(e.target.value)}
-              className="w-full rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm text-gray-800 shadow-sm focus:border-maroon/40 focus:outline-none"
+              className="fair-select"
             >
               {infoGroups.map((group) => (
                 <optgroup key={group} label={group}>
@@ -94,78 +80,67 @@ export default function StudentInfo() {
           </label>
 
           <nav className="hidden lg:block">
-            <Card className="p-2">
-              {infoGroups.map((group) => (
-                <div key={group} className="mb-1 last:mb-0">
-                  <p className="px-3 pb-1 pt-3 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-gray-400">
-                    {group}
-                  </p>
-                  {infoSections
-                    .filter((s) => s.group === group)
-                    .map((s) => (
-                      <button
-                        key={s.id}
-                        onClick={() => setActiveId(s.id)}
-                        className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition ${
-                          activeId === s.id
-                            ? 'bg-maroon text-cream'
-                            : 'text-gray-700 hover:bg-cream-100'
-                        }`}
-                      >
-                        {s.title}
-                      </button>
-                    ))}
-                </div>
-              ))}
-            </Card>
+            <p className="fair-label mb-3">On this page</p>
+            {infoGroups.map((group) => (
+              <div key={group} className="mb-5">
+                <p className="mb-1 text-sm text-[#8a8a8a]">{group}</p>
+                {infoSections
+                  .filter((s) => s.group === group)
+                  .map((s) => (
+                    <button
+                      key={s.id}
+                      onClick={() => setActiveId(s.id)}
+                      className={`block w-full border-l-2 py-1 pl-3 text-left text-sm ${
+                        activeId === s.id
+                          ? 'border-maroon font-medium text-maroon'
+                          : 'border-transparent text-[#4a4a4a] hover:text-maroon'
+                      }`}
+                    >
+                      {s.title}
+                    </button>
+                  ))}
+              </div>
+            ))}
           </nav>
         </div>
 
-        {/* Active section */}
-        <div ref={contentRef} className="scroll-mt-20 space-y-6">
-          <Card className="p-6 md:p-8">
-            <Badge tone="maroon" className="mb-3">
-              {active.group}
-            </Badge>
-            <h2 className="font-serif text-2xl font-semibold text-maroon-deep md:text-3xl">
-              {active.title}
-            </h2>
-            {active.summary && <p className="mt-2 text-gray-500">{active.summary}</p>}
+        <div ref={contentRef} className="scroll-mt-24">
+          <h2 className="fair-serif text-3xl text-maroon md:text-4xl">{active.title}</h2>
+          {active.summary && <p className="mt-3 max-w-2xl text-[#5c5c5c]">{active.summary}</p>}
 
-            <div className="mt-6">
-              <InfoBlocks
-                blocks={active.blocks}
-                onZoom={setZoomed}
-                onSelectSection={setActiveId}
-              />
-            </div>
-          </Card>
+          <div className="mt-8">
+            <InfoBlocks
+              blocks={active.blocks}
+              onZoom={setZoomed}
+              onSelectSection={setActiveId}
+            />
+          </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
-            {previous && (
+          <div className="mt-10 flex flex-col gap-4 border-t border-black/10 pt-6 sm:flex-row sm:justify-between">
+            {previous ? (
               <button
                 onClick={() => setActiveId(previous.id)}
-                className="flex flex-1 items-center gap-3 rounded-xl border border-black/5 bg-white p-4 text-left shadow-card transition hover:border-maroon/20"
+                className="flex items-center gap-2 text-left text-sm text-maroon"
               >
-                <ArrowRightIcon className="h-4 w-4 flex-shrink-0 rotate-180 text-maroon/50" />
+                <ArrowRightIcon className="h-4 w-4 rotate-180" />
                 <span>
-                  <span className="block text-xs uppercase tracking-wide text-gray-500">
-                    Previous
-                  </span>
-                  <span className="text-sm font-medium text-maroon-deep">{previous.title}</span>
+                  <span className="fair-label block">Previous</span>
+                  {previous.title}
                 </span>
               </button>
+            ) : (
+              <span />
             )}
             {next && (
               <button
                 onClick={() => setActiveId(next.id)}
-                className="flex flex-1 items-center justify-between gap-3 rounded-xl border border-black/5 bg-white p-4 text-left shadow-card transition hover:border-maroon/20"
+                className="flex items-center justify-end gap-2 text-right text-sm text-maroon"
               >
                 <span>
-                  <span className="block text-xs uppercase tracking-wide text-gray-500">Next</span>
-                  <span className="text-sm font-medium text-maroon-deep">{next.title}</span>
+                  <span className="fair-label block">Next</span>
+                  {next.title}
                 </span>
-                <ArrowRightIcon className="h-4 w-4 flex-shrink-0 text-maroon/50" />
+                <ArrowRightIcon className="h-4 w-4" />
               </button>
             )}
           </div>
@@ -178,7 +153,7 @@ export default function StudentInfo() {
           aria-modal="true"
           aria-label={zoomed.caption ?? zoomed.alt}
           onClick={() => setZoomed(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-maroon-deep/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -187,13 +162,13 @@ export default function StudentInfo() {
             <button
               onClick={() => setZoomed(null)}
               aria-label="Close"
-              className="absolute right-2 top-2 rounded-full bg-maroon-deep/70 p-1.5 text-cream transition hover:bg-maroon-deep"
+              className="absolute right-2 top-2 bg-black/60 p-1.5 text-white"
             >
               <CloseIcon className="h-5 w-5" />
             </button>
-            <img src={zoomed.src} alt={zoomed.alt} className="w-full rounded-xl" />
+            <img src={zoomed.src} alt={zoomed.alt} className="w-full" />
             {zoomed.caption && (
-              <p className="mt-3 text-center text-sm text-cream/80">{zoomed.caption}</p>
+              <p className="mt-3 text-center text-sm text-white/80">{zoomed.caption}</p>
             )}
           </div>
         </div>

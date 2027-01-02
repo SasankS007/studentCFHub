@@ -1,25 +1,12 @@
 import { Link } from 'react-router-dom'
-import Card from '../components/ui/Card'
-import Button from '../components/ui/Button'
-import SectionHeading from '../components/ui/SectionHeading'
-import Badge from '../components/ui/Badge'
 import { useAuth } from '../auth/AuthContext'
 import { navItems } from '../components/nav'
-import {
-  CalendarIcon,
-  PinIcon,
-  ArrowRightIcon,
-  BuildingIcon,
-  MapIcon,
-  SparkIcon,
-} from '../components/icons'
-import { companies } from '../data/companies'
 
 const featureCopy: Record<string, string> = {
   '/info':
     'Dates, dress code, the shuttle, the Career Closet, and every event leading up to fair day.',
-  '/companies': 'Browse every employer, their booths, and the roles they are hiring for.',
-  '/map': 'Find your target companies on the fair floor before you arrive.',
+  '/companies': 'Browse employers, recruiting details, and fair attendance.',
+  '/map': 'Find booth locations on the fair floor before you arrive.',
   '/resume': 'Upload your resume and get matched to companies that fit your background.',
   '/lists': 'Build and track your priority employers and application status.',
 }
@@ -27,121 +14,67 @@ const featureCopy: Record<string, string> = {
 export default function Home() {
   const { student } = useAuth()
   const firstName = student?.name.split(' ')[0] ?? 'Aggie'
+  const destinations = navItems.filter((item) => item.to !== '/')
 
-  const tiles = navItems.filter((n) => n.to !== '/')
-
-  const stats = [
-    { label: 'Companies attending', value: `${companies.length * 25}+` },
-    { label: 'Open roles posted', value: `${companies.length * 18}+` },
-    { label: 'Engineering majors', value: '14' },
+  const facts = [
+    { label: 'Fair days', value: 'Wed–Thu, Feb 3–4, 9 AM – 5 PM' },
+    { label: 'Location', value: 'Legends Event Center, Bryan' },
   ]
 
   return (
     <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-maroon text-cream">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-10"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 15% 25%, #fff 1.5px, transparent 1.5px), radial-gradient(circle at 70% 70%, #fff 1.5px, transparent 1.5px)',
-            backgroundSize: '56px 56px',
-          }}
-        />
-        <div className="relative mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-          <div className="animate-fade-up">
-            <Badge tone="gold" className="bg-cream/15 text-cream">
-              Welcome back, {firstName}
-            </Badge>
-            <h1 className="mt-4 max-w-3xl font-serif text-4xl font-semibold leading-[1.1] md:text-6xl">
-              Your SEC Career Fair, all in one place.
-            </h1>
-            <p className="mt-4 max-w-xl text-lg text-cream/80">
-              Skip the scattered Instagram posts. Explore companies, plan your route, and walk
-              in ready to land interviews.
-            </p>
+      <section className="border-b border-black/10 bg-white">
+        <div className="mx-auto max-w-content px-4 py-12 md:px-6 md:py-16">
+          <p className="text-sm text-[#5c5c5c]">Welcome back, {firstName}</p>
+          <h1 className="fair-serif mt-3 max-w-xl text-4xl leading-[1.15] text-[#1c1c1c] md:text-5xl">
+            SEC Career Fair
+          </h1>
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-[#5c5c5c]">
+            February 3–4, 2027 · Legends Event Center, Bryan, TX
+          </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Button to="/companies" size="lg" variant="secondary">
-                <BuildingIcon className="h-5 w-5" /> Explore companies
-              </Button>
-              <Button to="/resume" size="lg" className="bg-cream/15 text-cream hover:bg-cream/25">
-                <SparkIcon className="h-5 w-5" /> Match my resume
-              </Button>
-            </div>
-
-            <div className="mt-9 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-              <span className="flex items-center gap-2 text-cream/85">
-                <CalendarIcon className="h-5 w-5 text-cream/60" /> February 3&ndash;4, 2027
-              </span>
-              <span className="flex items-center gap-2 text-cream/85">
-                <PinIcon className="h-5 w-5 text-cream/60" /> Legends Event Center, Bryan, TX
-              </span>
-            </div>
+          <div className="mt-8 text-center">
+            <p className="fair-serif text-4xl text-maroon md:text-5xl">190+ companies</p>
+            <p className="fair-serif mt-2 text-4xl text-maroon md:text-5xl">25+ majors</p>
           </div>
+
+          <p className="mx-auto mt-6 max-w-lg text-center text-base leading-relaxed text-[#5c5c5c]">
+            The premier recruiting event for the College of Engineering at Texas A&amp;M.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link to="/companies" className="fair-btn fair-btn-primary">
+              Explore companies
+            </Link>
+            <Link to="/resume" className="fair-btn fair-btn-secondary">
+              Match my resume
+            </Link>
+          </div>
+
+          <dl className="mx-auto mt-10 max-w-md divide-y divide-black/10 border-y border-black/10">
+            {facts.map((fact) => (
+              <div key={fact.label} className="py-3 text-center">
+                <dt className="fair-label">{fact.label}</dt>
+                <dd className="mt-1 text-sm text-[#1c1c1c]">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* Stats bar */}
-      <section className="border-b border-black/5 bg-white">
-        <div className="mx-auto grid max-w-content grid-cols-1 divide-y divide-black/5 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:px-6">
-          {stats.map((s) => (
-            <div key={s.label} className="px-2 py-6 text-center sm:py-7">
-              <p className="font-serif text-3xl font-semibold text-maroon">{s.value}</p>
-              <p className="mt-1 text-sm text-gray-600">{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Feature tiles */}
-      <section className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-16">
-        <SectionHeading
-          eyebrow="Get started"
-          title="Everything you need to prepare"
-          description="Jump into any tool below. More features are on the way."
-        />
-
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {tiles.map((tile) => (
-            <Link key={tile.to} to={tile.to} className="group">
-              <Card hover className="flex h-full flex-col p-6">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-maroon/8 text-maroon">
-                    <tile.icon className="h-6 w-6" />
-                  </span>
-                  {tile.preview && <Badge tone="gold">Preview</Badge>}
-                </div>
-                <h3 className="mt-5 text-xl font-semibold text-maroon-deep">{tile.label}</h3>
-                <p className="mt-2 flex-1 text-sm text-gray-600">{featureCopy[tile.to]}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-maroon transition-transform group-hover:gap-2.5">
-                  Open <ArrowRightIcon className="h-4 w-4" />
-                </span>
-              </Card>
+      <section className="mx-auto max-w-content px-4 py-12 md:px-6 md:py-14">
+        <h2 className="fair-serif text-3xl text-maroon">Prepare for the fair</h2>
+        <div className="mt-6 divide-y divide-black/10 border-y border-black/10">
+          {destinations.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="grid grid-cols-1 gap-2 py-5 hover:bg-[#fafafa] md:grid-cols-[0.8fr_1.4fr] md:items-baseline md:gap-8"
+            >
+              <h3 className="fair-serif text-xl text-maroon">{item.label}</h3>
+              <p className="text-sm leading-relaxed text-[#5c5c5c]">{featureCopy[item.to]}</p>
             </Link>
           ))}
         </div>
-      </section>
-
-      {/* Secondary CTA */}
-      <section className="mx-auto max-w-content px-4 pb-16 md:px-6">
-        <Card className="flex flex-col items-start gap-6 overflow-hidden bg-maroon-deep p-8 text-cream md:flex-row md:items-center md:justify-between md:p-10">
-          <div className="flex items-start gap-4">
-            <span className="inline-flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-cream/10">
-              <MapIcon className="h-6 w-6" />
-            </span>
-            <div>
-              <h3 className="text-2xl font-semibold text-cream">Plan your route</h3>
-              <p className="mt-1 max-w-lg text-cream/75">
-                See the booth map and line up the companies you want to hit first. Two days go
-                fast &mdash; make them count.
-              </p>
-            </div>
-          </div>
-          <Button to="/map" size="lg" variant="secondary" className="flex-shrink-0">
-            View booth map <ArrowRightIcon className="h-4 w-4" />
-          </Button>
-        </Card>
       </section>
     </div>
   )

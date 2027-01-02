@@ -113,8 +113,8 @@ function Block({
 
     case 'schedule':
       return (
-        <div className="overflow-hidden rounded-xl border border-black/5">
-          <div className="hidden bg-cream-100/70 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-gray-500 sm:grid sm:grid-cols-[1.1fr_1.4fr_1fr_1.4fr] sm:gap-4">
+        <div className="overflow-hidden border-y border-black/10">
+          <div className="hidden px-0 py-2.5 text-xs font-semibold uppercase tracking-wide text-[#8a8a8a] sm:grid sm:grid-cols-[1.1fr_1.4fr_1fr_1.4fr] sm:gap-4">
             <span>Date</span>
             <span>Event</span>
             <span>Time</span>
@@ -124,7 +124,7 @@ function Block({
             {block.rows.map((row) => (
               <div
                 key={`${row.date}-${row.event}`}
-                className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[1.1fr_1.4fr_1fr_1.4fr] sm:items-baseline sm:gap-4"
+                className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[1.1fr_1.4fr_1fr_1.4fr] sm:items-baseline sm:gap-4"
               >
                 <span className="text-sm font-semibold text-maroon-deep sm:font-medium sm:text-gray-700">
                   {row.date}
