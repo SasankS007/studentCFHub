@@ -149,45 +149,26 @@ export default function Login() {
     'font-medium text-maroon underline decoration-maroon/30 underline-offset-2 transition hover:decoration-maroon disabled:cursor-not-allowed disabled:opacity-50'
 
   return (
-    <div className="flex min-h-screen flex-col lg:flex-row">
-      {/* Brand panel */}
-      <div className="relative flex flex-col justify-between overflow-hidden bg-maroon px-8 py-10 text-cream lg:w-1/2 lg:px-14 lg:py-14">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 20% 20%, #fff 1px, transparent 1px), radial-gradient(circle at 80% 60%, #fff 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-          }}
-        />
-        <div className="relative z-10 flex flex-1 items-center">
-          <div className="max-w-md">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-cream/60">
-              SEC Career Fair &middot; Feb 3&ndash;4, 2027
-            </p>
-            <h1 className="font-serif text-4xl font-semibold leading-tight md:text-5xl">
-              Student Career Fair Hub
-            </h1>
-          </div>
+    <div className="fair-site flex min-h-screen flex-col bg-white lg:flex-row">
+      <div className="flex flex-col justify-between bg-maroon px-8 py-10 text-white lg:w-1/2 lg:px-14 lg:py-14">
+        <Logo />
+        <div className="max-w-md py-10">
+          <p className="text-sm text-white/75">SEC Career Fair · Feb 3–4, 2027</p>
+          <h1 className="fair-serif mt-3 text-4xl leading-tight md:text-5xl">
+            Student Career Fair Hub
+          </h1>
         </div>
-        <p className="relative z-10 text-xs text-cream/50">
-          Legends Event Center &middot; Bryan, TX
-        </p>
+        <p className="text-sm text-white/70">Legends Event Center · Bryan, TX</p>
       </div>
 
-      {/* Form panel */}
-      <div className="flex flex-1 items-center justify-center bg-cream px-6 py-12">
+      <div className="flex flex-1 items-center justify-center bg-white px-6 py-12">
         <div className="w-full max-w-sm">
           <div className="mb-8 lg:hidden">
-            <Logo tone="maroon" withWordmark />
+            <Logo tone="maroon" />
           </div>
-          {isDemoAuth && (
-            <p className="mb-3 inline-flex rounded-full bg-maroon/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-maroon">
-              Demo bypass
-            </p>
-          )}
-          <h2 className="font-serif text-2xl font-semibold text-maroon-deep">{heading}</h2>
-          <p className="mt-1 text-sm text-gray-600">{subtitle}</p>
+          {isDemoAuth && <p className="fair-label mb-3">Demo bypass</p>}
+          <h2 className="fair-serif text-3xl text-[#1c1c1c]">{heading}</h2>
+          <p className="mt-2 text-sm text-[#5c5c5c]">{subtitle}</p>
 
           {view === 'confirm-email' || view === 'reset-sent' ? (
             <div className="mt-6">
@@ -221,7 +202,7 @@ export default function Login() {
               <Button type="submit" size="lg" className="w-full" disabled={busy}>
                 {busy ? 'Sending…' : 'Send reset link'}
               </Button>
-              <p className="text-center text-sm text-gray-600">
+              <p className="text-center text-sm text-[#5c5c5c]">
                 <button
                   type="button"
                   className={textLinkClass}
@@ -285,7 +266,7 @@ export default function Login() {
                     : 'Sign in'}{' '}
                 {!busy && <ArrowRightIcon className="h-4 w-4" />}
               </Button>
-              <p className="text-center text-sm text-gray-600">
+              <p className="text-center text-sm text-[#5c5c5c]">
                 {view === 'sign-up' ? (
                   <>
                     Already have an account?{' '}
@@ -315,7 +296,7 @@ export default function Login() {
             </form>
           )}
 
-          <p className="mt-6 text-center text-xs text-gray-500">
+          <p className="mt-6 text-center text-xs text-[#8a8a8a]">
             By continuing you agree to the SEC Career Fair code of conduct.
           </p>
         </div>

@@ -590,11 +590,11 @@ export const infoSections: InfoSection[] = [
     id: 'company-search',
     title: 'Company Search',
     group: 'Fair day',
-    summary: 'Find who is attending and where their booth is.',
+    summary: 'Find who is attending and review recruiting details.',
     blocks: [
       {
         kind: 'text',
-        text: 'Look up attending employers, the roles they are hiring for, and their booth numbers without leaving the hub.',
+        text: 'Look up employers, majors recruited, class years, and position types without leaving the hub. Booth numbers and job posting links will be added when they are available.',
       },
       {
         kind: 'links',
@@ -711,7 +711,7 @@ export const infoSections: InfoSection[] = [
           },
           {
             q: 'Where do I find which companies are attending?',
-            a: 'Open the Companies tab in this hub for the live list, booth numbers, and the roles each employer is hiring for.',
+            a: 'Open the Companies tab in this hub for the company list and recruiting details. Use the Booth Map for the floor plan. Booth numbers and job posting links will be added when they are available.',
           },
         ],
       },

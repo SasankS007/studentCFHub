@@ -8,8 +8,8 @@ export default function ProtectedRoute({ children }: { children: ReactNode }) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-cream">
-        <p className="text-sm text-maroon-deep/70" role="status">
+      <div className="fair-site flex min-h-screen items-center justify-center bg-white">
+        <p className="text-sm text-[#5c5c5c]" role="status">
           Restoring session…
         </p>
       </div>
